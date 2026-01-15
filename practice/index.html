@@ -3,77 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <title>Tic Tac Toe</title>
+
     <style>
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
-            font-family: Arial, Helvetica, sans-serif;
+            font-family: "Segoe UI", system-ui, sans-serif;
         }
 
         body {
-            background: #0f172a;
-            color: white;
+            height: 100vh;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            margin: 0;
+            color: #fff;
         }
 
         .game {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 30px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
             text-align: center;
+            width: 360px;
         }
 
         h1 {
+            font-size: 32px;
             margin-bottom: 10px;
+            letter-spacing: 1px;
         }
 
         .status {
-            margin-bottom: 15px;
             font-size: 18px;
+            margin-bottom: 20px;
+            opacity: 0.9;
         }
 
         .board {
             display: grid;
-            grid-template-columns: repeat(3, 100px);
-            grid-template-rows: repeat(3, 100px);
-            gap: 8px;
-            margin: 20px auto;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
         }
 
         .cell {
-            background: #1e293b;
+            aspect-ratio: 1 / 1;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 48px;
+            font-size: 50px;
+            font-weight: bold;
             cursor: pointer;
-            border-radius: 10px;
-            transition: background 0.3s;
+            transition: all 0.25s ease;
         }
 
         .cell:hover {
-            background: #334155;
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
         }
 
         .cell.disabled {
             pointer-events: none;
         }
 
+        .cell:nth-child(odd) {
+            box-shadow: inset 0 0 0 rgba(0,0,0,0);
+        }
+
         button {
-            padding: 10px 20px;
+            width: 100%;
+            padding: 12px;
             font-size: 16px;
-            background: #22c55e;
+            font-weight: 600;
             border: none;
-            border-radius: 6px;
+            border-radius: 10px;
             cursor: pointer;
-            color: black;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: #022c22;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
         button:hover {
-            background: #16a34a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(34,197,94,0.4);
+        }
+
+        /* Player colors */
+        .cell:contains("X") {
+            color: #38bdf8;
+        }
+
+        .cell:contains("O") {
+            color: #f472b6;
         }
     </style>
 </head>
+
 <body>
 
 <div class="game">
@@ -144,9 +175,9 @@
     }
 
     function checkWinner() {
-        return winningPatterns.some(pattern => {
-            return pattern.every(index => board[index] === currentPlayer);
-        });
+        return winningPatterns.some(pattern =>
+            pattern.every(index => board[index] === currentPlayer)
+        );
     }
 
     function restartGame() {
